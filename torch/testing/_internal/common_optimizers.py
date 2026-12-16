@@ -1258,8 +1258,8 @@ def optim_inputs_func_rprop(device, dtype=None):
         ),
         OptimizerInput(
             params=None,
-            kwargs={"step_sizes": (2e-6, 100)},
-            desc="non-default step_sizes",
+            kwargs={"step_sizes": (0.009, 0.011)},
+            desc="tight step_sizes to exercise both bounds",
         ),
         OptimizerInput(params=None, kwargs={"maximize": True}, desc="maximize"),
     ] + (cuda_supported_configs if _get_device_type(device) in CUDA_CONFIG_GPUS else [])
